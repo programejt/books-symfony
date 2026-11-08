@@ -12,7 +12,7 @@ use App\Service\FileSystem;
 use App\Enum\UserRole;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-#[ORM\Table(name: '`user`')]
+#[ORM\Table(name: 'users')]
 #[ORM\UniqueConstraint(
   name: 'UNIQ_IDENTIFIER_NAME',
   fields: ['name'],
