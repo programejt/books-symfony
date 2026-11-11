@@ -141,6 +141,7 @@ img {
   border: 0;
   padding: 0;
   background-color: rgb(var(--bs-tertiary-bg-rgb)) !important;
+  max-width: 270px;
 }
 
 .card > * {
@@ -194,10 +195,6 @@ img {
 
 .image-preview {
   max-height: 300px;
-}
-
-.card {
-  max-width: 350px;
 }
 
 .data-container {
