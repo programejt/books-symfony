@@ -5,7 +5,7 @@
 <header class="text-center">
   <h1 class="h2 mb-3">
     <a href="{{ path('app_user_show', {'user': user.id}) }}" class="link-body-emphasis link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover mx-auto user-signature">
-      <span class="mb-1 user-avatar">{{ include('user/photo.html.twig') }}</span>
+      <span class="mb-1 user-avatar">{{ include('user/photo.html.twig', {user: user}) }}</span>
       <span class="user-name">{{ user.name }}</span>
     </a>
   </h1>

@@ -76,7 +76,7 @@
               <button type="button" class="w-100 btn btn-secondary dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ 'settings'|trans }}">
                 <span class="user-avatar">
                   {% if app.user %}
-                    {{ include('user/photo.html.twig') }}
+                    {{ include('user/photo.html.twig', {user: app.user}) }}
                   {% else %}
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
                       <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
@@ -89,7 +89,7 @@
                   <li>
                     <a class="dropdown-item user-signature" href="{{ path('app_user_my_account') }}">
                       <span class="user-avatar">
-                        {{ include('user/photo.html.twig') }}
+                        {{ include('user/photo.html.twig', {user: app.user}) }}
                       </span>
                       <span class="d-block mt-1 user-name">{{ app.user.name }}</span>
                     </a>

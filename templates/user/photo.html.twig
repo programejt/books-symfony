@@ -1,5 +1,3 @@
-{% set user = user ?? app.user %}
-
 {% if user.photo %}
   <img src="{{ asset('assets/images/users/'~user.id~'/'~user.photo) }}" alt="{{ 'photo'|trans }}" class="img img-circled user-photo">
 {% else %}
