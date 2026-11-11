@@ -37,31 +37,6 @@
               <li class="nav-item">
                 <a class="nav-link {% if app.request.attributes.get('_route') == 'app_authors_index' %}active{% endif %}" href="{{ path('app_authors_index') }}">{{ 'authors'|trans }}</a>
               </li>
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle user-dropdown-toggle {% if app.request.attributes.get('_route') == 'app_user_my_account' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                {% if app.user %}
-                    {# <span class="user-icon">{{ include('user/photo.html.twig') }}</span> #}
-                    <span class="">{{ app.user.name }}</span>
-                  </a>
-                  <ul class="dropdown-menu user-dropdown-menu">
-                    <li><a class="dropdown-item" href="{{ path('app_user_my_account') }}">{{ 'profile'|trans }}</a></li>
-                    {% if not app.user.emailVerified %}
-                      <li><a class="dropdown-item" href="{{ path('app_email_verification') }}">{{ 'verify_email'|trans }}</a></li>
-                    {% endif %}
-                    {% if app.user.role is same as(enum('App\\Enum\\UserRole').Admin) %}
-                      <li><a class="dropdown-item" href="{{ path('app_admin_panel') }}">{{ 'admin_panel'|trans }}</a></li>
-                    {% endif %}
-                    <li><a class="dropdown-item" href="{{ path('app_logout') }}">{{ 'logout'|trans }}</a></li>
-                  </ul>
-                {% else %}
-                    {{ 'account'|trans }}
-                  </a>
-                  <ul class="dropdown-menu user-dropdown-menu">
-                    <li><a class="dropdown-item" href="{{ path('app_login') }}">{{ 'login'|trans }}</a></li>
-                    <li><a class="dropdown-item" href="{{ path('app_register') }}">{{ 'register'|trans }}</a></li>
-                  </ul>
-                {% endif %}
-              </li>
             </ul>
             <form action="{{ path('app_books_index') }}" method="get" class="d-flex my-2 my-sm-0" role="search">
               <div class="input-group">
@@ -73,13 +48,13 @@
                 </button>
               </div>
             </form>
-            <div class="dropdown settings ms-sm-2">
+            <div class="dropdown settings ms-sm-2 my-2 my-sm-0">
               <button type="button" class="w-100 btn btn-secondary dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ 'settings'|trans }}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear-fill" viewBox="0 0 16 16">
                   <path d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.858z"/>
                 </svg>
               </button>
-              <ul class="dropdown-menu settings-dropdown">
+              <ul class="dropdown-menu header-right-dropdown settings-dropdown">
                 <li class="theme-section">
                   {% for theme in app.request.attributes.get('themes') %}
                     <input type="radio" id="theme-{{ theme }}" name="theme" class="btn-check toggle-theme" value="{{ theme }}"{% if currentTheme is same as(theme) %} checked{% endif %}>
@@ -95,6 +70,42 @@
                     <label class="btn" for="locale-{{ locale }}">{{ ('locale.'~locale)|trans }} ({{ locale }})</label>
                   {% endfor %}
                 </li>
+              </ul>
+            </div>
+            <div class="dropdown user-dropdown ms-sm-2 my-2 my-sm-0">
+              <button type="button" class="w-100 btn btn-secondary dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ 'settings'|trans }}">
+                <span class="user-avatar">
+                  {% if app.user %}
+                    {{ include('user/photo.html.twig') }}
+                  {% else %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+                      <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                    </svg>
+                  {% endif %}
+                </span>
+              </button>
+              <ul class="dropdown-menu header-right-dropdown user-dropdown-menu">
+                {% if app.user %}
+                  <li>
+                    <a class="dropdown-item user-signature" href="{{ path('app_user_my_account') }}">
+                      <span class="user-avatar">
+                        {{ include('user/photo.html.twig') }}
+                      </span>
+                      <span class="d-block mt-1 user-name">{{ app.user.name }}</span>
+                    </a>
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+                  {% if not app.user.emailVerified %}
+                    <li><a class="dropdown-item" href="{{ path('app_email_verification') }}">{{ 'verify_email'|trans }}</a></li>
+                  {% endif %}
+                  {% if app.user.role is same as(enum('App\\Enum\\UserRole').Admin) %}
+                    <li><a class="dropdown-item" href="{{ path('app_admin_panel') }}">{{ 'admin_panel'|trans }}</a></li>
+                  {% endif %}
+                  <li><a class="dropdown-item" href="{{ path('app_logout') }}">{{ 'logout'|trans }}</a></li>
+                {% else %}
+                  <li><a class="dropdown-item" href="{{ path('app_login') }}">{{ 'login'|trans }}</a></li>
+                  <li><a class="dropdown-item" href="{{ path('app_register') }}">{{ 'register'|trans }}</a></li>
+                {% endif %}
               </ul>
             </div>
           </div>

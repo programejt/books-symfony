@@ -90,7 +90,7 @@ img {
   position: static;
 }
 
-.settings-dropdown {
+.header-right-dropdown {
   left: auto !important;
   right: 0;
 }
@@ -109,6 +109,10 @@ img {
 
 .settings-dropdown > li > * {
   flex: 1;
+}
+
+.user-dropdown-menu .dropdown-item {
+  padding: 8px;
 }
 
 @media (min-width: 576px) {
@@ -202,13 +206,38 @@ img {
   background-color: rgb(var(--bs-secondary-bg-rgb)) !important;
 }
 
-.user-photo {
+.user-avatar, .user-photo {
   width: 1em;
   height: 1em;
-  vertical-align: baseline !important;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.user-photo {
+  vertical-align: top;
 }
 
 img.user-photo {
   object-fit: cover;
   object-position: center;
+}
+
+.user-dropdown .user-avatar {
+  font-size: 20px;
+  vertical-align: -.2em;
+}
+
+.user-dropdown-menu .user-signature {
+  width: 100%;
+  text-align: center;
+
+  & .user-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+  }
+
+  & .user-avatar {
+    font-size: 50px;
+  }
 }
