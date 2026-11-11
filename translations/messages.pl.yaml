@@ -111,6 +111,7 @@ surname: Nazwisko
 books_amount: Ilość książek
 search_authors: Szukaj autorów...
 book_s: książek
+add_new_author: Dodaj nowego autora
 edit_author: Edytuj autora
 no_authors_found: Nie znaleziono autorów
 

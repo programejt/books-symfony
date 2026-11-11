@@ -111,6 +111,7 @@ surname: Surname
 books_amount: Books amount
 search_authors: Search authors...
 book_s: book(s)
+add_new_author: Add new author
 edit_author: Edit author
 no_authors_found: No authors found
 
