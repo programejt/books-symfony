@@ -10,6 +10,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use App\Service\FileSystem;
 use App\Enum\UserRole;
+use App\Validator\UniqueEmail;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'users')]
@@ -21,22 +22,11 @@ use App\Enum\UserRole;
   name: 'UNIQ_IDENTIFIER_EMAIL',
   fields: ['email'],
 )]
-#[ORM\UniqueConstraint(
-  name: 'UNIQ_IDENTIFIER_NEW_EMAIL',
-  fields: ['newEmail'],
-)]
 #[UniqueEntity(
   fields: 'name',
   message: 'unique.name',
 )]
-#[UniqueEntity(
-  fields: 'email',
-  message: 'unique.email',
-)]
-#[UniqueEntity(
-  fields: 'newEmail',
-  message: 'unique.email',
-)]
+#[UniqueEmail]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
   public const int NAME_MAX_LENGTH = 60;

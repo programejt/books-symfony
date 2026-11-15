@@ -12,7 +12,6 @@ use App\Form\Type\PasswordRepeatedType;
 use App\Form\Type\EmailType;
 use App\Form\Type\UserNameType;
 use App\Validator\EmailRequirements;
-use App\Validator\UniqueEmail;
 
 class RegistrationType extends AbstractType
 {
@@ -25,7 +24,6 @@ class RegistrationType extends AbstractType
         'label' => 'email',
         'constraints' => [
           new EmailRequirements,
-          new UniqueEmail('newEmail'),
         ],
       ])
       ->add('name', UserNameType::class, [

@@ -8,7 +8,6 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use App\Entity\User;
 use App\Validator\EmailRequirements;
-use App\Validator\UniqueEmail;
 
 class UserChangeEmailType extends AbstractType
 {
@@ -22,7 +21,6 @@ class UserChangeEmailType extends AbstractType
         'property_path' => 'newEmail',
         'constraints' => [
           new EmailRequirements,
-          new UniqueEmail,
         ],
       ])
     ;

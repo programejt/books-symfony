@@ -2,27 +2,15 @@
 
 namespace App\Validator;
 
-use App\Entity\User;
+use Symfony\Component\Validator\Constraint;
 
-#[\Attribute]
-class UniqueEmail extends UniqueEntity
+#[\Attribute(\Attribute::TARGET_CLASS)]
+class UniqueEmail extends Constraint
 {
-  public function __construct(
-    string $field = 'email',
-    ?array $groups = null,
-    $payload = null,
-  ) {
-    parent::__construct(
-      User::class,
-      $field,
-      'unique.email',
-      $groups,
-      $payload,
-    );
-  }
+  public string $message = 'unique.email';
 
-  public function validatedBy(): string
+  public function getTargets(): string
   {
-    return UniqueEntityValidator::class;
+    return self::CLASS_CONSTRAINT;
   }
 }
