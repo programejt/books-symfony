@@ -7,12 +7,12 @@
 {% block title %}{{ 'log_in'|trans }}{% endblock %}
 
 {% block body %}
-  <form method="post" class="container content-container">
+  <h1 class="h2 mb-3 font-weight-normal text-center">{{ 'log_in'|trans }}</h1>
+  <form method="post" class="container data-container content-container">
     {% if error %}
       <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
     {% endif %}
 
-    <h1 class="h2 mb-3 font-weight-normal text-center">{{ 'log_in'|trans }}</h1>
     <div class="mb-3">
       <label for="username">{{ 'email'|trans }}</label>
       <input type="email" value="{{ lastUsername }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>

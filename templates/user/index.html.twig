@@ -9,7 +9,7 @@
   {{ include('user/header.html.twig', {
     'user': user
   }) }}
-  <div class="container content-container">
+  <div class="container data-container content-container">
     <div class="data-row">
       <div class="data-row-title">{{ 'email_verified'|trans }}</div>
       <div class="data-row-content">{{ (user.emailVerified ? 'yes' : 'no')|trans }}</div>
@@ -31,6 +31,10 @@
         <div class="data-row-title">{{ 'password_changed_at'|trans }}</div>
         <div class="data-row-content">{{ user.passwordChangedAt ? user.passwordChangedAt.format('Y-m-d') : 'never'|trans }}</div>
       </div>
+    {% endif %}
+    </div>
+    {% if app.user and app.user.id is same as(user.id) %}
+    <div class="container data-container content-container mt-4">
       <div class="settings-buttons section">
         {% if not user.emailVerified %}
           <a href="{{ path('app_email_verification') }}" class="btn btn-primary">{{ 'verify_email'|trans }}</a>

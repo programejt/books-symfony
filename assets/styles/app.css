@@ -134,7 +134,10 @@ img {
 
 .section {
   padding: 20px 0;
-  border-top: 1px solid #505050;
+
+  &:not(:first-child) {
+    border-top: 1px solid #505050;
+  }
 }
 
 .card {
