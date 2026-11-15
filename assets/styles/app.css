@@ -4,6 +4,10 @@ body {
   font-size: 18px;
 }
 
+a {
+  transition: all .2s ease-in-out;
+}
+
 #main-header {
   position: sticky;
   top: 0;
