@@ -215,6 +215,7 @@ img {
   height: 1em;
   overflow: hidden;
   display: inline-block;
+  line-height: 1;
 }
 
 .user-photo {
