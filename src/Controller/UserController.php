@@ -122,27 +122,22 @@ class UserController extends AbstractController
       return $this->redirectToRoute('app_user_email_change_verification');
     }
 
-    $form = $this->createForm(UserChangeEmailType::class);
+    $form = $this->createForm(UserChangeEmailType::class, $user);
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
-      $newEmailInput = $form->get('email');
-      $newEmailFromRequest = $newEmailInput->getData();
+      if ($user->getNewEmail() !== $user->getEmail()) {
+        $user->setDefaultNewEmailExpires();
 
-      if ($newEmailFromRequest !== $user->getEmail()) {
+        $entityManager->flush();
+
         $emailVerifier->sendChangeEmailVerification($user, $translator);
-
-        if ($user->getNewEmail() !== $newEmailFromRequest) {
-          $user->setNewEmail($newEmailFromRequest);
-          $user->setDefaultNewEmailExpires();
-
-          $entityManager->persist($user);
-          $entityManager->flush();
-        }
 
         return $this->redirectToRoute('app_user_email_change_verification');
       } else {
-        $newEmailInput->addError(new FormError('same.email'));
+        $form
+          ->get('email')
+          ->addError(new FormError('same.email'));
       }
     }
 
